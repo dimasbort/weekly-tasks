@@ -11,20 +11,17 @@ interface Props {
 export function AddTaskModal({ defaultDate, onSubmit, onClose }: Props) {
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(defaultDate);
-
   const weekend = date !== '' && isWeekendISO(date);
   const canSave = title.trim() !== '' && date !== '' && !weekend;
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
     if (!canSave) return;
     onSubmit(title, date);
     onClose();
@@ -32,29 +29,19 @@ export function AddTaskModal({ defaultDate, onSubmit, onClose }: Props) {
 
   return (
     <div className="overlay" onClick={onClose}>
-      <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        <h2>Новая задача</h2>
-        <label>
-          Название
-          <input
-            autoFocus
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Что нужно сделать?"
-          />
+      <form className="modal" onClick={(event) => event.stopPropagation()} onSubmit={submit}>
+        <p className="eyebrow">НОВАЯ ЗАПИСЬ</p>
+        <h2>Добавить задачу</h2>
+        <label>Что нужно сделать?
+          <input autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Например, позвонить врачу" maxLength={180} />
         </label>
-        <label>
-          Дата
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <label>Рабочий день
+          <input type="date" value={date} onChange={(event) => setDate(event.target.value)} />
         </label>
-        {weekend && <p className="modal__error">Выберите будний день (Пн-Пт)</p>}
+        {weekend && <p className="modal__error">Выберите будний день (понедельник — пятница).</p>}
         <div className="modal__actions">
-          <button type="button" className="btn" onClick={onClose}>
-            Отмена
-          </button>
-          <button type="submit" className="btn btn--primary" disabled={!canSave}>
-            Создать
-          </button>
+          <button type="button" className="button" onClick={onClose}>Отмена</button>
+          <button type="submit" className="button btn--primary" disabled={!canSave}>Добавить</button>
         </div>
       </form>
     </div>
