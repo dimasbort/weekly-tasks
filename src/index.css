@@ -57,10 +57,6 @@ h1 { font: 700 clamp(32px, 4vw, 48px)/1.12 Manrope, sans-serif; letter-spacing: 
 .day--today { background: #f7f9f1; }
 .day__head { width: 100%; display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 0 2px 14px; border: 0; border-bottom: 1px solid #edeee8; background: transparent; text-align: left; font: inherit; }
 .day__heading { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-.day__add { cursor: pointer; border-radius: 8px 8px 0 0; transition: background .16s ease; }
-.day__add:hover, .day__add:focus-visible { background: #f5f7ef; }
-.day__add-icon { width: 25px; height: 25px; display: grid; place-items: center; flex: none; border: 1px solid #e3e8dc; border-radius: 8px; color: var(--green); background: #fbfcf8; font-size: 17px; line-height: 1; opacity: .75; transition: .16s ease; }
-.day__add:hover .day__add-icon, .day__add:focus-visible .day__add-icon { opacity: 1; border-color: #b8c7a5; background: #edf2e5; }
 .day__name { font: 700 11px 'DM Sans', sans-serif; text-transform: uppercase; letter-spacing: 1.1px; color: #747a6f; }
 .day--today .day__name { color: var(--green); }
 .day__date { color: #a1a498; font-size: 12px; margin-top: 5px; text-transform: capitalize; }
@@ -80,7 +76,9 @@ h1 { font: 700 clamp(32px, 4vw, 48px)/1.12 Manrope, sans-serif; letter-spacing: 
 .task__edit { font: inherit; font-size: 12px; width: 100%; padding: 3px 5px; border: 1px solid #cbd5bd; border-radius: 5px; }
 .task__delete { border: 0; background: transparent; color: #a5a99f; font-size: 17px; line-height: 16px; cursor: pointer; opacity: 0; padding: 0 2px; }
 .task:hover .task__delete, .task__delete:focus-visible { opacity: 1; }
-.empty { min-height: 72px; border: 1px dashed #e6e8e0; border-radius: 9px; display: grid; place-items: center; color: #b0b3aa; font-size: 11px; }
+.empty { width: 100%; min-height: 72px; padding: 12px; border: 1px dashed #e6e8e0; border-radius: 9px; display: grid; place-items: center; background: transparent; color: #b0b3aa; font: inherit; font-size: 11px; }
+.empty--action { cursor: pointer; transition: border-color .15s ease, color .15s ease, background .15s ease; }
+.empty--action:hover, .empty--action:focus-visible { border-color: #bac9a8; background: #f7f9f2; color: var(--green); }
 .planner-foot { border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; padding: 13px 20px; color: #9a9d94; font-size: 10px; }
 .planner-foot span:last-child { color: #78856b; }
 .page-footer { text-align: center; margin-top: 19px; color: #9a9d94; font-size: 11px; }
