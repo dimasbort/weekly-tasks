@@ -6,8 +6,9 @@ import { useAuth } from './hooks/useAuth';
 import { getWeekDays, shiftWeek, todayISO, toWorkday, weekRangeLabel } from './core/dates';
 import { WeekView } from './components/WeekView';
 import { AddTaskModal } from './components/AddTaskModal';
+import { NotifyButton } from './components/NotifyButton';
 
-function TaskApp({ repo, onSignOut, email }: { repo: TaskRepository; onSignOut: () => void; email?: string | null }) {
+function TaskApp({ repo, uid, onSignOut, email }: { repo: TaskRepository; uid: string; onSignOut: () => void; email?: string | null }) {
   const { tasks, today, addTask, toggleDone, renameTask, removeTask } = useTasks(repo);
   const [anchor, setAnchor] = useState(() => toWorkday(todayISO()));
   const [adding, setAdding] = useState(false);
@@ -50,6 +51,7 @@ function TaskApp({ repo, onSignOut, email }: { repo: TaskRepository; onSignOut: 
             </div>
           </div>
           <WeekView days={days} today={today} tasks={tasks} onToggle={toggleDone} onRename={renameTask} onDelete={removeTask} />
+          <NotifyButton uid={uid} />
           <div className="planner-foot"><span>Пять рабочих дней, один ясный план.</span><span>Невыполненное мягко переносится вперёд</span></div>
         </section>
         <footer className="page-footer">Задачи синхронизируются через ваш аккаунт Google</footer>
@@ -70,7 +72,7 @@ export default function App() {
     return <main className="auth-screen"><section className="auth-card auth-card--loading"><span className="brand-mark" aria-hidden="true">п.</span><p>Загружаем ваш план…</p></section></main>;
   }
 
-  if (!repo) {
+  if (!user || !repo) {
     return (
       <main className="auth-screen">
         <section className="auth-card">
@@ -86,5 +88,5 @@ export default function App() {
     );
   }
 
-  return <TaskApp repo={repo} onSignOut={signOutUser} email={user?.email} />;
+  return <TaskApp repo={repo} uid={user.uid} onSignOut={signOutUser} email={user?.email} />;
 }
