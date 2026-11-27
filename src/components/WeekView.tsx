@@ -5,9 +5,10 @@ interface Props extends TaskHandlers {
   days: string[];
   today: string;
   tasks: Task[];
+  onAdd: (date: string) => void;
 }
 
-export function WeekView({ days, today, tasks, ...handlers }: Props) {
+export function WeekView({ days, today, tasks, onAdd, ...handlers }: Props) {
   return (
     <main className="week">
       {days.map((d) => (
@@ -16,6 +17,7 @@ export function WeekView({ days, today, tasks, ...handlers }: Props) {
           date={d}
           isToday={d === today}
           tasks={tasks.filter((t) => t.date === d)}
+          onAdd={() => onAdd(d)}
           {...handlers}
         />
       ))}

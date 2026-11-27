@@ -11,7 +11,7 @@ import { NotifyButton } from './components/NotifyButton';
 function TaskApp({ repo, uid, onSignOut, email }: { repo: TaskRepository; uid: string; onSignOut: () => void; email?: string | null }) {
   const { tasks, today, addTask, toggleDone, renameTask, removeTask } = useTasks(repo);
   const [anchor, setAnchor] = useState(() => toWorkday(todayISO()));
-  const [adding, setAdding] = useState(false);
+  const [addingDate, setAddingDate] = useState<string | null>(null);
   const days = useMemo(() => getWeekDays(anchor), [anchor]);
   const pendingCount = tasks.filter((task) => !task.isDone).length;
   const pendingLabel = pendingCount === 1 ? 'задача' : pendingCount > 1 && pendingCount < 5 ? 'задачи' : 'задач';
@@ -50,15 +50,15 @@ function TaskApp({ repo, uid, onSignOut, email }: { repo: TaskRepository; uid: s
               </div>
             </div>
           </div>
-          <WeekView days={days} today={today} tasks={tasks} onToggle={toggleDone} onRename={renameTask} onDelete={removeTask} />
+          <WeekView days={days} today={today} tasks={tasks} onToggle={toggleDone} onRename={renameTask} onDelete={removeTask} onAdd={setAddingDate} />
           <NotifyButton uid={uid} />
           <div className="planner-foot"><span>Пять рабочих дней, один ясный план.</span><span>Невыполненное мягко переносится вперёд</span></div>
         </section>
         <footer className="page-footer">Задачи синхронизируются через ваш аккаунт Google</footer>
       </main>
 
-      <button className="fab" onClick={() => setAdding(true)} aria-label="Добавить задачу"><span aria-hidden="true">+</span><span className="fab-label">Новая задача</span></button>
-      {adding && <AddTaskModal defaultDate={toWorkday(today)} onSubmit={addTask} onClose={() => setAdding(false)} />}
+      <button className="fab" onClick={() => setAddingDate(toWorkday(today))} aria-label="Добавить задачу"><span aria-hidden="true">+</span><span className="fab-label">Новая задача</span></button>
+      {addingDate && <AddTaskModal defaultDate={addingDate} onSubmit={addTask} onClose={() => setAddingDate(null)} />}
     </div>
   );
 }

@@ -52,18 +52,24 @@ h1 { font: 700 clamp(32px, 4vw, 48px)/1.12 Manrope, sans-serif; letter-spacing: 
 .icon-button { border: 0; width: 38px; height: 36px; font-size: 18px; }
 .icon-button + .icon-button { border-left: 1px solid var(--line); }
 .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.day { min-width: 0; min-height: 330px; padding: 20px 15px 18px; border-right: 1px solid var(--line); position: relative; }
+.day { min-width: 0; min-height: 330px; height: auto; max-height: none; overflow: visible; padding: 20px 15px 18px; border-right: 1px solid var(--line); position: relative; }
 .day:last-child { border-right: 0; }
 .day--today { background: #f7f9f1; }
-.day__head { margin: 0 0 18px; padding: 0 2px 14px; border-bottom: 1px solid #edeee8; }
+.day__head { width: 100%; display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 0 2px 14px; border: 0; border-bottom: 1px solid #edeee8; background: transparent; text-align: left; font: inherit; }
+.day__heading { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.day__add { cursor: pointer; border-radius: 8px 8px 0 0; transition: background .16s ease; }
+.day__add:hover, .day__add:focus-visible { background: #f5f7ef; }
+.day__add-icon { width: 25px; height: 25px; display: grid; place-items: center; flex: none; border: 1px solid #e3e8dc; border-radius: 8px; color: var(--green); background: #fbfcf8; font-size: 17px; line-height: 1; opacity: .75; transition: .16s ease; }
+.day__add:hover .day__add-icon, .day__add:focus-visible .day__add-icon { opacity: 1; border-color: #b8c7a5; background: #edf2e5; }
 .day__name { font: 700 11px 'DM Sans', sans-serif; text-transform: uppercase; letter-spacing: 1.1px; color: #747a6f; }
 .day--today .day__name { color: var(--green); }
 .day__date { color: #a1a498; font-size: 12px; margin-top: 5px; text-transform: capitalize; }
 .day--today .day__date { color: #697d5a; }
-.day__count { position: absolute; top: 19px; right: 15px; color: #a6aa9e; font-size: 10px; }
-.tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.task { display: flex; align-items: flex-start; gap: 9px; padding: 9px 8px; border-radius: 9px; transition: background .15s ease; }
-.task:hover { background: #f5f6f0; }
+.day__count { color: #a6aa9e; font-size: 10px; }
+.tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; height: auto; max-height: none; overflow: visible; }
+.task { display: flex; align-items: flex-start; gap: 9px; padding: 10px 9px; border: 1px solid #e8eae2; border-radius: 10px; background: #fffefa; box-shadow: 0 2px 5px rgba(45, 54, 37, .025); transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.task:hover { border-color: #d4ddc9; background: #fcfdf9; box-shadow: 0 3px 9px rgba(45, 54, 37, .045); }
+.task--done { background: #fafbf8; }
 .task input[type='checkbox'] { appearance: none; width: 16px; height: 16px; border: 1.5px solid #ccd0c4; border-radius: 5px; margin: 1px 0 0; flex: none; cursor: pointer; transition: .15s; }
 .task input[type='checkbox']:checked { background: var(--green); border-color: var(--green); }
 .task input[type='checkbox']:checked::after { content: '✓'; display: block; color: white; font-size: 11px; text-align: center; line-height: 14px; }
@@ -122,10 +128,12 @@ h1 { font: 700 clamp(32px, 4vw, 48px)/1.12 Manrope, sans-serif; letter-spacing: 
   .week-actions { gap: 6px; }
   .today-button { min-height: 34px; padding: 0 9px; font-size: 11px; }
   .icon-button { width: 32px; height: 32px; }
-  .day { padding: 15px 12px; min-height: 190px; }
+  .week { grid-template-columns: minmax(0, 1fr); }
+  .day { padding: 15px 12px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .day:nth-child(2n) { border-right: 0; }
   .day__name { font-size: 10px; }
   .day__date { font-size: 11px; }
-  .day__count { top: 14px; right: 11px; }
+  .day__count { font-size: 10px; }
   .task { padding: 8px 5px; gap: 7px; }
   .task__title { font-size: 11px; }
   .task__delete { opacity: 1; }
