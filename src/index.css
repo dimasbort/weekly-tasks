@@ -162,6 +162,18 @@ h1 { font: 700 clamp(32px, 4vw, 48px)/1.12 Manrope, sans-serif; letter-spacing: 
 .auth-error { margin: 14px 0 0; color: #bd5545; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .auth-card--loading { min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; color: #777d72; }
 .auth-card--loading p { margin: 0; font-size: 13px; }
+.mode-card h1 { margin-bottom: 12px; }
+.mode-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 21px; }
+.mode-choice { width: 100%; display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid #e3e7dd; border-radius: 12px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.mode-choice:hover, .mode-choice:focus-visible { border-color: #b7c8a4; background: #fbfcf8; transform: translateY(-1px); }
+.mode-choice__icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: #edf2e5; color: var(--green); font-size: 20px; }
+.mode-choice__icon--cloud { background: #edf0f7; color: #48608c; }
+.mode-choice__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mode-choice__body strong { font-size: 13px; }
+.mode-choice__body small { color: #858a80; font-size: 11px; line-height: 1.45; }
+.mode-choice__arrow { color: #9aa18f; font-size: 18px; }
+.mode-back { margin: 0 0 28px; padding: 0; border: 0; background: transparent; color: #72796d; font-size: 12px; cursor: pointer; }
+.mode-back:hover { color: var(--green); }
 .notify-panel { margin: 16px; padding: 15px 17px; border: 1px solid #e7e9e0; border-radius: 12px; background: #fbfcf8; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .notify-panel__copy { min-width: 0; display: flex; align-items: flex-start; gap: 11px; }
 .notify-panel__icon { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; color: var(--green); background: #edf2e5; font-size: 19px; }
